@@ -1,0 +1,72 @@
+# DAY 1: Project Setup + Data Ingestion (ETL)
+
+**Internship:** BlueStock Fintech  
+**Domain:** Data Analytics
+
+### 1. Project Setup
+- Created the main project folder and organized the required subfolders:
+  - data/raw
+  - data/processed
+  - notebooks
+  - sql
+  - dashboard
+  - reports
+- Created the required Python scripts and Jupyter Notebook files.
+- Set up the project environment.
+
+### 2. Dependency Installation
+Installed the required Python libraries:
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Plotly
+- SQLAlchemy
+- Requests
+- SciPy
+- Jupyter
+
+Created a requirements file to maintain the project dependencies.
+
+### 3. CSV Data Ingestion
+- Loaded and explored the 10 provided CSV datasets using Pandas.
+- Checked dataset shapes, column names, data types and first five records.
+- Inspected missing values and duplicate records. 
+- Found = 0 duplicates and no missing values in the datasets.
+
+### 4. Live NAV Data Fetching
+- Connected to the MFAPI using Python Requests.
+- Successfully fetched NAV data for six mutual fund schemes:
+  - HDFC Top 100 Direct
+  - SBI Bluechip
+  - ICICI Bluechip
+  - Nippon Large Cap
+  - Axis Bluechip
+  - Kotak Bluechip
+- Converted API responses into Pandas DataFrames.
+- Saved the fetched NAV data as CSV files in the raw data folder.
+
+### 5. Fund Master Exploration
+- Explored the fund master dataset containing 40 records and 15 columns.
+- Identified 10 unique fund houses.
+- Identified 2 main categories: Equity and Debt.
+- Identified 12 unique sub-categories.
+- Explored important fields such as AMFI codes, scheme names, fund managers and risk categories.
+
+### 6. AMFI Scheme Code Validation
+- Prepared a validation process to compare AMFI codes in the fund master with the available NAV data.
+- Checked matched and missing scheme codes.
+- Worked on identifying potential data quality issues.
+
+### 7. Git and GitHub
+- Prepared the project for Git version control.
+- Planned the initial Git commit with the message: "Day 1: Data ingestion complete".
+
+### Day 1 Outcome
+
+Successfully completed the initial project setup, explored the provided mutual fund datasets, fetched NAV data through an API, and prepared the AMFI scheme code validation process.
+
+**Key Learning:** Gained practical experience with Python, Pandas, CSV data handling, API integration, mutual fund datasets, data validation and Git basics.
+
+### Status
+Day 1 tasks completed / GitHub push pending final verification.

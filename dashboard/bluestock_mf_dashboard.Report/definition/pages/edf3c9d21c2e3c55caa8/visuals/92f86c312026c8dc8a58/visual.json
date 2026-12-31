@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "92f86c312026c8dc8a58",
+  "position": {
+    "x": 696.00001525878906,
+    "y": 336.27233472061164,
+    "z": 3000,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "Total Schemes"
+                }
+              },
+              "queryRef": "aum_by_fund_house.Total Schemes",
+              "nativeQueryRef": "Total Schemes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

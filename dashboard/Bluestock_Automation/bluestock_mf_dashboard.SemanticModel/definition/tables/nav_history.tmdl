@@ -1,0 +1,59 @@
+table nav_history
+	lineageTag: f2fbf30a-1776-41d9-b8df-9ad705370e13
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: d3e774da-dc3e-4cf5-a09d-bf8047b23b30
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23b5be1d-ba67-45ac-86c7-fcac8a59ea37
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 5beeb6b2-6d10-44ef-a63e-2f9cedc320fc
+			defaultHierarchy: LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nav
+		dataType: double
+		lineageTag: 54422000-f8c6-4a16-91b6-d9ed09d2d987
+		summarizeBy: sum
+		sourceColumn: nav
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invalid_nav
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b0223109-4c93-4d58-acf7-78f04a3fdf9d
+		summarizeBy: none
+		sourceColumn: invalid_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	partition nav_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\nav_history.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"date", type date}, {"nav", type number}, {"invalid_nav", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

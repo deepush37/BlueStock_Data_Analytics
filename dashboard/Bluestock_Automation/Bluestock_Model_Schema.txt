@@ -1,0 +1,2462 @@
+BLUESTOCK SEMANTIC MODEL SCHEMA
+=================================================================
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\cultures\en-US.tmdl
+=================================================================
+cultureInfo en-US
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\database.tmdl
+=================================================================
+database
+	compatibilityLevel: 1606
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\model.tmdl
+=================================================================
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["aum_by_fund_house","benchmark_indices","category_inflows","fund_master","industry_folio_count","investor_transactions","monthly_sip_inflows","nav_history","portfolio_holdings","scheme_performance"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table aum_by_fund_house
+ref table DateTableTemplate_f5573a4b-207e-4158-b9d0-4b739da60846
+ref table LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d
+ref table benchmark_indices
+ref table LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770
+ref table category_inflows
+ref table LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71
+ref table fund_master
+ref table LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93
+ref table industry_folio_count
+ref table LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5
+ref table investor_transactions
+ref table LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290
+ref table monthly_sip_inflows
+ref table LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd
+ref table nav_history
+ref table LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb
+ref table portfolio_holdings
+ref table LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c
+ref table scheme_performance
+
+ref cultureInfo en-US
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\relationships.tmdl
+=================================================================
+relationship 4489450d-87ee-4c0c-a253-d036ff4de787
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aum_by_fund_house.date
+	toColumn: LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.Date
+
+relationship efadd887-71df-4247-8942-d35b5c684855
+	joinOnDateBehavior: datePartOnly
+	fromColumn: benchmark_indices.date
+	toColumn: LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.Date
+
+relationship 70f8018f-1f5a-4ddc-9d48-462903548d88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: category_inflows.month
+	toColumn: LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71.Date
+
+relationship 621103b4-d6a3-4159-b8b5-6d4f8833e79d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fund_master.launch_date
+	toColumn: LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93.Date
+
+relationship e487aa91-438a-47cf-abb4-d79a62599abd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: industry_folio_count.month
+	toColumn: LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.Date
+
+relationship f52ad86b-3f08-41df-93a1-7afd83bd0f98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: investor_transactions.transaction_date
+	toColumn: LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.Date
+
+relationship AutoDetected_5b5f4343-9efb-4cde-930c-21f70309140b
+	fromColumn: investor_transactions.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship cf280426-eb52-4020-a8a1-78ab3aec4d2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: monthly_sip_inflows.month
+	toColumn: LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.Date
+
+relationship 5beeb6b2-6d10-44ef-a63e-2f9cedc320fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: nav_history.date
+	toColumn: LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.Date
+
+relationship AutoDetected_cde59798-39e8-4478-84f6-1ce342351754
+	fromColumn: nav_history.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship e1f4fcc0-2f38-4ffa-a9a9-ddc3c6b4b22c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: portfolio_holdings.portfolio_date
+	toColumn: LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c.Date
+
+relationship AutoDetected_5fea24cb-91c6-436d-81c9-dad9fa3d8f36
+	fromColumn: portfolio_holdings.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_a8c27734-1d33-4aa0-9cd0-706ebc747ce3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: scheme_performance.amfi_code
+	toColumn: fund_master.amfi_code
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\aum_by_fund_house.tmdl
+=================================================================
+table aum_by_fund_house
+	lineageTag: 859accc4-fac9-4162-bcec-5d8ba8dcafe7
+
+	measure 'Total AUM (Lakh Cr)' = ```
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('aum_by_fund_house'[date]),
+			        ALL('aum_by_fund_house')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('aum_by_fund_house'[aum_lakh_crore]),
+			        'aum_by_fund_house'[date] = LatestDate
+			    )
+			
+			```
+		lineageTag: b81f61bd-1081-438d-ac99-62e680a768e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Schemes' = ```
+			
+			SUMX(
+			    VALUES('aum_by_fund_house'[fund_house]),
+			    CALCULATE(
+			        MAX('aum_by_fund_house'[num_schemes])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1967dba5-fd50-40e0-849f-d8fe8448ba0f
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c908c415-939f-4fa3-9ce6-1e54d2e819b2
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 4489450d-87ee-4c0c-a253-d036ff4de787
+			defaultHierarchy: LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_house
+		dataType: string
+		lineageTag: 73f907d3-9801-4c76-8de5-36595f87ba70
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column aum_lakh_crore
+		dataType: double
+		lineageTag: b2d3f09b-334c-45d5-b5e8-e97a2d63c75a
+		summarizeBy: sum
+		sourceColumn: aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aum_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d1f560-4941-4770-9d0c-5b7ae614b4e4
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_schemes
+		dataType: int64
+		formatString: 0
+		lineageTag: 621dfd1d-8ecb-4356-87b7-ca4178f0078e
+		summarizeBy: sum
+		sourceColumn: num_schemes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition aum_by_fund_house = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\benchmark_indices.tmdl
+=================================================================
+table benchmark_indices
+	lineageTag: f9a76084-0877-474f-9227-806adeab3550
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c1816d0-8abf-49a4-ab63-b28c6aa55eb2
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: efadd887-71df-4247-8942-d35b5c684855
+			defaultHierarchy: LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column index_name
+		dataType: string
+		lineageTag: 54952325-fd9d-4f96-aae4-0eeceb7aed24
+		summarizeBy: none
+		sourceColumn: index_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column close_value
+		dataType: double
+		lineageTag: 1e54a0ed-8cb1-4ada-8b39-0a746c84c9e5
+		summarizeBy: sum
+		sourceColumn: close_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition benchmark_indices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\benchmark_indices.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"index_name", type text}, {"close_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\category_inflows.tmdl
+=================================================================
+table category_inflows
+	lineageTag: f7e2ebc9-2cfe-4622-962f-21faf4950808
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: de663708-46c5-4a8c-b7da-a82bb35ffe24
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 70f8018f-1f5a-4ddc-9d48-462903548d88
+			defaultHierarchy: LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category
+		dataType: string
+		lineageTag: f512c75b-c722-4cff-a5af-f35f798afd8e
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: ca09b519-2bfd-4023-b66e-36578bfabe54
+		summarizeBy: sum
+		sourceColumn: net_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	partition category_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\category_inflows.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"category", type text}, {"net_inflow_crore", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\DateTableTemplate_f5573a4b-207e-4158-b9d0-4b739da60846.tmdl
+=================================================================
+table DateTableTemplate_f5573a4b-207e-4158-b9d0-4b739da60846
+	isHidden
+	isPrivate
+	lineageTag: 461f1d47-8ad2-4dd1-8796-826ad8c50cc2
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f64caeb3-4fb1-4734-98b2-b6ee3a371054
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67ee5ea9-e02b-4fdf-b65b-45e2527f0b0a
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 519e63ee-e12d-4840-964e-df863fef5639
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 18da6447-4ffb-4d5d-9b61-ac6556f35060
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e9183dc7-b104-413b-b7e1-b16a7cc69bd9
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: dcd2c722-d313-4729-a244-eb05e19e277c
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: feb823f5-e2a5-4f0f-bdb3-e1814c2bb4ce
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: b6ae96e5-ba3c-483f-8cf6-fce59e8c5d56
+
+		level Year
+			lineageTag: 2051aadc-88ab-4973-8030-460419bd85a2
+			column: Year
+
+		level Quarter
+			lineageTag: 0fbf610e-a4d5-45a4-8b2c-f9f3a2209dda
+			column: Quarter
+
+		level Month
+			lineageTag: a7af7f0b-fba7-4a64-8f3e-a496b1514e3f
+			column: Month
+
+		level Day
+			lineageTag: 4e926bd9-a19d-43b6-8fca-d0d4ec668b3d
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition DateTableTemplate_f5573a4b-207e-4158-b9d0-4b739da60846 = calculated
+		mode: import
+		source = Calendar(Date(2015,1,1), Date(2015,1,1))
+
+	annotation __PBI_TemplateDateTable = true
+
+	annotation DefaultItem = DateHierarchy
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\fund_master.tmdl
+=================================================================
+table fund_master
+	lineageTag: 3d439183-b673-4994-a9e1-dbd277e85426
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: d5bdde42-33dd-4699-8c75-3d2076fec5a2
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: d32f9899-1605-4129-9891-da2a13a4dffb
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: 731a879b-d9e2-4679-903f-6be640d8ef32
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 6a23d097-e80b-4c3d-8c95-acab742ef95e
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 87c1169e-ffe7-4e17-ac4d-e91d3feb8a2e
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: 5f419ec1-d281-4d72-bfb0-7cc75016e569
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: da64388f-dbf4-473b-b17a-054bdd37f00b
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		variation Variation
+			isDefault
+			relationship: 621103b4-d6a3-4159-b8b5-6d4f8833e79d
+			defaultHierarchy: LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column benchmark
+		dataType: string
+		lineageTag: 7da48bbc-e71d-4dee-8195-2f3ca5de54d6
+		summarizeBy: none
+		sourceColumn: benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: fcc30019-6a23-400d-b333-73026189b39c
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exit_load_pct
+		dataType: double
+		lineageTag: dbc944a9-e558-4639-ad02-d28fc6d874b4
+		summarizeBy: sum
+		sourceColumn: exit_load_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_sip_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 13fdff59-8e27-4310-80f3-f320a46484c6
+		summarizeBy: sum
+		sourceColumn: min_sip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_lumpsum_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: a7293cd3-05af-4f5b-9077-8534b14f696d
+		summarizeBy: sum
+		sourceColumn: min_lumpsum_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_manager
+		dataType: string
+		lineageTag: ddad58ec-e131-4a4a-b478-1be235d76d6c
+		summarizeBy: none
+		sourceColumn: fund_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_category
+		dataType: string
+		lineageTag: 5705cf71-2385-49a4-84d8-69243ff78d18
+		summarizeBy: none
+		sourceColumn: risk_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sebi_category_code
+		dataType: string
+		lineageTag: 10269ab5-a7a4-459b-82a2-de3ee5275393
+		summarizeBy: none
+		sourceColumn: sebi_category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fund_master = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\fund_master.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\industry_folio_count.tmdl
+=================================================================
+table industry_folio_count
+	lineageTag: 0ec52c8f-f21a-4c0f-8a8c-280062fa5867
+
+	measure 'Latest Total Folios (Cr)' = ```
+			
+			VAR LatestMonth =
+			    CALCULATE(
+			        MAX('industry_folio_count'[month]),
+			        ALL('industry_folio_count')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('industry_folio_count'[total_folios_crore]),
+			        'industry_folio_count'[month] = LatestMonth
+			    )
+			
+			```
+		lineageTag: bbde6fd9-8a95-4d34-97bb-2f245a70bd93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2e3a9f91-ee46-4c58-a539-dd08aefdfcc5
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: e487aa91-438a-47cf-abb4-d79a62599abd
+			defaultHierarchy: LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_folios_crore
+		dataType: double
+		lineageTag: 509bd73f-c1a4-44e5-92c8-6a8cb844ff43
+		summarizeBy: sum
+		sourceColumn: total_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equity_folios_crore
+		dataType: double
+		lineageTag: 98c048a8-5833-4f60-905b-39d39cc56dc2
+		summarizeBy: sum
+		sourceColumn: equity_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debt_folios_crore
+		dataType: double
+		lineageTag: 8d733cfc-2eb9-4dd5-94b3-11c07f6b82ec
+		summarizeBy: sum
+		sourceColumn: debt_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hybrid_folios_crore
+		dataType: double
+		lineageTag: 2d1ce41f-eb8f-4bb0-be2b-731544ad2f6a
+		summarizeBy: sum
+		sourceColumn: hybrid_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column others_folios_crore
+		dataType: double
+		lineageTag: a3630136-8f9b-4be4-baec-4256ae1899f0
+		summarizeBy: sum
+		sourceColumn: others_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition industry_folio_count = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\industry_folio_count.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\investor_transactions.tmdl
+=================================================================
+table investor_transactions
+	lineageTag: 30c92651-812e-4a5f-a2d5-2ac388aa180b
+
+	column investor_id
+		dataType: string
+		lineageTag: 4524e3c6-503e-44fb-8357-4d6e7cd46c2a
+		summarizeBy: none
+		sourceColumn: investor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 455f0b23-9c5a-4cf3-8256-410a49794e25
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		variation Variation
+			isDefault
+			relationship: f52ad86b-3f08-41df-93a1-7afd83bd0f98
+			defaultHierarchy: LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f8620e-4160-4cf2-9312-5be6dfdd6f4a
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 5dd9430e-f29d-4ddd-a8eb-b150755bc695
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_inr
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b9c562-9c74-432d-adf8-b582a78d81c4
+		summarizeBy: sum
+		sourceColumn: amount_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 55684b2e-a8cd-44f5-b3fa-ffe9de20b588
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 7a00c43a-f603-4550-965e-f74310a7e2c3
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_tier
+		dataType: string
+		lineageTag: 38aafc01-98b3-40b9-a0d0-e079a44f8071
+		summarizeBy: none
+		sourceColumn: city_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: fa7efa0e-b9c2-4536-8de6-5c5fe6afaf8c
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: c478ea2f-9a3e-4099-bfdb-6baa0ec613c7
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_income_lakh
+		dataType: double
+		lineageTag: 01b14e59-358a-43d1-a32d-b6e20fa47df4
+		summarizeBy: sum
+		sourceColumn: annual_income_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_mode
+		dataType: string
+		lineageTag: 2082e476-3ce3-4575-a730-802d0d465ef9
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_status
+		dataType: string
+		lineageTag: 6b8ee649-eab8-4c12-9af5-59e20e612a86
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_transaction_type
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9ae992dd-eb03-4b16-a13e-68598ab6d603
+		summarizeBy: none
+		sourceColumn: invalid_transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_kyc
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7bc48565-f460-47f3-aee0-06002eba79cf
+		summarizeBy: none
+		sourceColumn: invalid_kyc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition investor_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\investor_transactions.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}, {"invalid_transaction_type", type logical}, {"invalid_kyc", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.tmdl
+=================================================================
+table LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 6141b293-bb44-49f5-99ef-67082aae1634
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 400316a3-a8ba-4640-af68-2d8e1ea50576
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb1dc111-15d6-4bff-a6f6-f932a35b8bb9
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1861c7df-1fde-4aa9-8168-45c3519546df
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: fbc91b0b-166b-425f-a89e-61ae37548086
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bf0185d-8acf-4101-9260-b9721507a007
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 401ec833-d2d5-4298-87f5-0264fb390e48
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ee3bf42-06d3-400e-b19d-894708175f85
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: e29d601a-0ef2-40dd-ada6-9daece8f5aa1
+
+		level Year
+			lineageTag: 57d527cc-c49e-496a-9fdf-09b84cf18c2c
+			column: Year
+
+		level Quarter
+			lineageTag: b7e89b55-1e50-47d5-b833-50d4de0a611f
+			column: Quarter
+
+		level Month
+			lineageTag: 7807b68f-ddcf-4718-af92-5d64caf620a9
+			column: Month
+
+		level Day
+			lineageTag: a966b8b5-fd98-4db5-af56-7c5da84a9b6f
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('monthly_sip_inflows'[month])), 1, 1), Date(Year(MAX('monthly_sip_inflows'[month])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.tmdl
+=================================================================
+table LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 209fa65d-4a04-4069-ab32-db97f9e24b7f
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d14b5920-d196-44d4-abfc-3304a1ce44dc
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7830583f-6575-4652-9894-d7747fd332eb
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2848f887-4e0f-4f71-a4b2-0680420cef8a
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 008a0070-243e-4589-b003-41c20e73a297
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0937ee9-3631-4f7d-8f46-9bd6628325b7
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 5b39e527-0917-48ad-aea3-e602f8b8bc03
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e24d01c0-6fef-4f36-8d62-8d4acb78b36a
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: af915ab3-8b38-448c-9cb3-a7f7d8779aef
+
+		level Year
+			lineageTag: 89be049b-b8be-4c77-8087-78d3a62905e4
+			column: Year
+
+		level Quarter
+			lineageTag: 67591bce-d198-4097-a5cb-c90dc8633053
+			column: Quarter
+
+		level Month
+			lineageTag: fc278b35-aae3-4e37-bcd5-de7681ab18c1
+			column: Month
+
+		level Day
+			lineageTag: 95a4a271-760d-4780-829a-9fd20c231c8f
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('aum_by_fund_house'[date])), 1, 1), Date(Year(MAX('aum_by_fund_house'[date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.tmdl
+=================================================================
+table LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 837281dd-ce91-4e17-a287-a96037336c11
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: c2aefc88-e7c0-4c4d-b284-d773a7b1c9b5
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 570a8c25-d559-41d6-b2e9-f360f4ff0910
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43f34afd-eafc-485c-bcd4-2cfca68e4d27
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: d0b837d9-d499-455d-9512-d0d46fb116f4
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b150d831-d04e-4b1f-802a-7cedbf396541
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 77c91356-57af-4e35-bed6-2c36a18e292e
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8778feb-a1b8-45ea-b63a-1da72e0e8d7f
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: f0c23479-3dd8-4fd3-abff-44508fed8fce
+
+		level Year
+			lineageTag: a80a534c-168a-4615-bfbd-8aba4875c96a
+			column: Year
+
+		level Quarter
+			lineageTag: dc946183-022b-42cc-aa1b-4c8699975ef3
+			column: Quarter
+
+		level Month
+			lineageTag: 65e47493-5e05-4b56-bbb3-f71896e3dd16
+			column: Month
+
+		level Day
+			lineageTag: d417b2de-6920-41b6-8de4-7703245cac09
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('nav_history'[date])), 1, 1), Date(Year(MAX('nav_history'[date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71.tmdl
+=================================================================
+table LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71
+	isHidden
+	showAsVariationsOnly
+	lineageTag: d70e4c7e-ec69-43f4-b931-bbec7af00070
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 0e0ae27f-81b4-478b-83b4-8e6a92ebf44e
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5a16a8f-5032-4ca3-b513-8d673a4a1d63
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2ee0067-044c-4da7-b7cb-1899eab2e91e
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: f8fd81ec-c0a5-425b-82d2-f20b3a5d00d6
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6c9beda-d60e-4be6-987c-bfb7421538e1
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: f7e8bd23-32c0-441e-99bf-c3be4c6daff6
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae514c78-8110-43f7-ac41-260dc19f05f4
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 27348247-1848-487c-aaf2-71e30e1065e5
+
+		level Year
+			lineageTag: 6080a343-4fa5-4ca7-9827-274df066fd66
+			column: Year
+
+		level Quarter
+			lineageTag: 7530dcd8-c756-4cbf-a346-39eb9e40a39b
+			column: Quarter
+
+		level Month
+			lineageTag: 85bc64d3-7b0a-4140-aae1-d8413ad6e489
+			column: Month
+
+		level Day
+			lineageTag: 0cc7fbba-f3ae-4aba-a921-5641ae48f31e
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('category_inflows'[month])), 1, 1), Date(Year(MAX('category_inflows'[month])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.tmdl
+=================================================================
+table LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 60b56cb3-4178-4671-a20b-7c59ef2aff75
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 024052cc-7962-434d-8000-f11859afa1d1
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 26ec71d4-d001-4b92-afbf-ea99dea904f3
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29ba336c-d8aa-4c97-99fe-332a7c427c27
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: a8438883-fba5-431c-b7d3-e3dba6d95064
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80587c5c-0767-4b1a-910c-b6e0a07d78ee
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 1f3351e8-fef9-4356-8ccf-2bf37030ae7a
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a5217c0-741c-41d5-9595-6de3fae69c82
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 67ef52f1-3f92-47ab-85cb-146762174e0d
+
+		level Year
+			lineageTag: 421543f1-07f5-473a-a7c9-ee931af61d96
+			column: Year
+
+		level Quarter
+			lineageTag: 23311859-759b-4d90-92a4-0da3b6da1c15
+			column: Quarter
+
+		level Month
+			lineageTag: 6a576da0-0a48-4ee4-9724-12120c4b95a0
+			column: Month
+
+		level Day
+			lineageTag: eed8dbf1-958f-4974-b11c-41b1b02e5323
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('benchmark_indices'[date])), 1, 1), Date(Year(MAX('benchmark_indices'[date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c.tmdl
+=================================================================
+table LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 03f3cdda-d4c1-4799-8238-3e2ce21a7d2f
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d71a45cb-3c07-41bd-a20f-f0cd425b725d
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01396c55-4e26-48c6-baa7-8e8a1d495611
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4a310ed-7ce8-4be5-9871-6adf497ef19a
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 9fb6b1f6-4986-427d-922d-be3859951ae6
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 049fda36-7e30-47ab-b06c-7609b53b6823
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 152b6635-6546-44a3-a625-e054c63e0f45
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f5cf46d-a189-4d50-9daa-5d88bcd3989e
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: b5e1e5fa-167d-4eb7-a75c-53e49259d4c5
+
+		level Year
+			lineageTag: e2cfcba2-c678-44ac-891f-a7d40bfa9952
+			column: Year
+
+		level Quarter
+			lineageTag: 007d69f4-f01c-4bca-9712-b8e43e16fbd9
+			column: Quarter
+
+		level Month
+			lineageTag: 8a451fd5-cd7d-49ea-bd32-be06ee2a05fc
+			column: Month
+
+		level Day
+			lineageTag: de252fd5-f7c6-47e9-9269-341c6aea2a44
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('portfolio_holdings'[portfolio_date])), 1, 1), Date(Year(MAX('portfolio_holdings'[portfolio_date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.tmdl
+=================================================================
+table LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 167591c0-775b-447d-af65-76b3096ab607
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: dcec26db-ab9b-457c-845e-8ef8c57a7da3
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19ba930a-e915-43e6-9521-4aecef7d47c9
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a03b99e-df7b-448a-890f-1d3160610f6d
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: d1938950-6970-443b-b0a1-ffd505c69f39
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 312b9b8d-6454-4c73-a2c8-75420e987268
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: cbe1d9b4-fbb0-4ffc-ac47-180bc64cf4a1
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7d30b7d-af1f-44cb-8a74-333ac97a5c20
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 587f6861-1cd3-4d2b-8d05-74dfbd52a871
+
+		level Year
+			lineageTag: a0b0fbaf-68b6-425d-91e3-0ac0841fbd55
+			column: Year
+
+		level Quarter
+			lineageTag: 6792effe-372c-4d0a-9b0a-b407a83b9928
+			column: Quarter
+
+		level Month
+			lineageTag: d5b9107e-ff69-4f54-85b5-3071c39aa2ea
+			column: Month
+
+		level Day
+			lineageTag: 18dd590e-995f-42c2-8921-4a1f1b9a5d3a
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('industry_folio_count'[month])), 1, 1), Date(Year(MAX('industry_folio_count'[month])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93.tmdl
+=================================================================
+table LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93
+	isHidden
+	showAsVariationsOnly
+	lineageTag: f313951d-8953-4bd5-bc0d-4eb11ad8a6f4
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 8753bc3a-4eb9-4914-a9dd-176a0ce8cf65
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0a9dd3f-61f1-4d35-8d60-df765e7bff1e
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c050ebbe-acec-4aed-a79b-0f4223c4403f
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 2b742045-e4ad-40b8-b8a2-a6cade25e64c
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a897eb4-4d67-4e42-8f35-7b5960407d2c
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: c1c067af-3552-40a1-b812-f65e6a51db8c
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24eed80a-0d04-4e68-8e01-eed3cc964056
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 21e5e9be-8675-4b68-a1b6-c1dcffbdbcdd
+
+		level Year
+			lineageTag: 61c6cfa4-f7c6-4c2c-b14d-35fc42e4fe68
+			column: Year
+
+		level Quarter
+			lineageTag: 0ceaaba5-cdcf-49da-ad04-61f659289b08
+			column: Quarter
+
+		level Month
+			lineageTag: 68e705ed-5525-44bc-81e2-5c410e6e201a
+			column: Month
+
+		level Day
+			lineageTag: f4b17d3c-24a0-460a-b249-b6ee4c9909c1
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('fund_master'[launch_date])), 1, 1), Date(Year(MAX('fund_master'[launch_date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.tmdl
+=================================================================
+table LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290
+	isHidden
+	showAsVariationsOnly
+	lineageTag: bedd681d-fe6f-4a21-9f5d-4acf0651758b
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f17e4789-d059-4337-8fed-5d3c06b67d40
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a5c12ad-2f02-4c7a-a99f-09d8eb43e602
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62d132b3-ef49-44fd-bc63-9373807222d7
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 23e440a6-8269-480a-ab5d-0c03e9852cd1
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f92bc04c-b36e-48a7-a19a-626f4903bcad
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 3d6b8663-05a9-47ba-bda7-bb02f172563d
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ce259e4-614b-43fb-8898-cb73d01438eb
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 3ebe3784-2121-4b10-a2ca-8978cfd4aa01
+
+		level Year
+			lineageTag: c09faeaf-c70e-4798-a96b-247d956beb8d
+			column: Year
+
+		level Quarter
+			lineageTag: b421a7f7-7098-4bdd-a42e-9e25ac1dd7d0
+			column: Quarter
+
+		level Month
+			lineageTag: f2e283b4-1c29-4d3f-bce9-d64f3791dcc1
+			column: Month
+
+		level Day
+			lineageTag: 92b8ca0a-f287-45d5-ac37-9579d89105a4
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('investor_transactions'[transaction_date])), 1, 1), Date(Year(MAX('investor_transactions'[transaction_date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\monthly_sip_inflows.tmdl
+=================================================================
+table monthly_sip_inflows
+	lineageTag: ac8fdff7-fdc4-4f26-b7fd-d8f984b7def2
+
+	measure 'Latest SIP Inflows (Cr)' = ```
+			
+			VAR LatestMonth =
+			    CALCULATE(
+			        MAX('monthly_sip_inflows'[month]),
+			        ALL('monthly_sip_inflows')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('monthly_sip_inflows'[sip_inflow_crore]),
+			        'monthly_sip_inflows'[month] = LatestMonth
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: eee401f2-266a-474c-83b7-a929554a7475
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 819563a3-521d-4aec-a207-85f2cb0ef183
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: cf280426-eb52-4020-a8a1-78ab3aec4d2c
+			defaultHierarchy: LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sip_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: bdfc9034-4cef-4375-b5c3-d0c58e8ea2c3
+		summarizeBy: sum
+		sourceColumn: sip_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_sip_accounts_crore
+		dataType: double
+		lineageTag: e9596af9-ebc1-4237-88d8-45b528b63c8a
+		summarizeBy: sum
+		sourceColumn: active_sip_accounts_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_sip_accounts_lakh
+		dataType: double
+		lineageTag: e797f5b5-4591-42f9-8d59-a0b1d5a01713
+		summarizeBy: sum
+		sourceColumn: new_sip_accounts_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sip_aum_lakh_crore
+		dataType: double
+		lineageTag: f64ed25e-2eb4-4184-b556-b7e51c03e47b
+		summarizeBy: sum
+		sourceColumn: sip_aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yoy_growth_pct
+		dataType: double
+		lineageTag: 92d1c161-2aef-4448-a555-89a7ca6cc105
+		summarizeBy: sum
+		sourceColumn: yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition monthly_sip_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\monthly_sip_inflows.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\nav_history.tmdl
+=================================================================
+table nav_history
+	lineageTag: f2fbf30a-1776-41d9-b8df-9ad705370e13
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: d3e774da-dc3e-4cf5-a09d-bf8047b23b30
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23b5be1d-ba67-45ac-86c7-fcac8a59ea37
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 5beeb6b2-6d10-44ef-a63e-2f9cedc320fc
+			defaultHierarchy: LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nav
+		dataType: double
+		lineageTag: 54422000-f8c6-4a16-91b6-d9ed09d2d987
+		summarizeBy: sum
+		sourceColumn: nav
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invalid_nav
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b0223109-4c93-4d58-acf7-78f04a3fdf9d
+		summarizeBy: none
+		sourceColumn: invalid_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	partition nav_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\nav_history.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"date", type date}, {"nav", type number}, {"invalid_nav", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\portfolio_holdings.tmdl
+=================================================================
+table portfolio_holdings
+	lineageTag: a5cd49e3-56fb-4aa0-9288-7e4808b300d7
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b16f29c-3cc0-404d-8a75-7d07281cafb3
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_symbol
+		dataType: string
+		lineageTag: 86733881-3ea6-4e27-a936-a17f2b8d56a3
+		summarizeBy: none
+		sourceColumn: stock_symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_name
+		dataType: string
+		lineageTag: 4031aede-fbf6-4c19-9b26-0dfa30fd523e
+		summarizeBy: none
+		sourceColumn: stock_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: dfaf851d-40e2-4b17-8879-3e2c54e4b86f
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_pct
+		dataType: double
+		lineageTag: f2a4cccb-054f-454f-8f90-06b07fedd27c
+		summarizeBy: sum
+		sourceColumn: weight_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_value_cr
+		dataType: double
+		lineageTag: 69d1f5d0-b528-404b-a461-9a61db144520
+		summarizeBy: sum
+		sourceColumn: market_value_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_price_inr
+		dataType: double
+		lineageTag: ed888220-6b4b-4a4f-a338-ca43394b2e8d
+		summarizeBy: sum
+		sourceColumn: current_price_inr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column portfolio_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aea98fca-0967-45d9-8027-92c958cd6d24
+		summarizeBy: none
+		sourceColumn: portfolio_date
+
+		variation Variation
+			isDefault
+			relationship: e1f4fcc0-2f38-4ffa-a9a9-ddc3c6b4b22c
+			defaultHierarchy: LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition portfolio_holdings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\portfolio_holdings.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"stock_symbol", type text}, {"stock_name", type text}, {"sector", type text}, {"weight_pct", type number}, {"market_value_cr", type number}, {"current_price_inr", type number}, {"portfolio_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+
+
+=================================================================
+FILE: bluestock_mf_dashboard.SemanticModel\definition\tables\scheme_performance.tmdl
+=================================================================
+table scheme_performance
+	lineageTag: 700273a7-c0b2-4b57-b71f-8271150b54ec
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: bed5dd5b-268b-4ecb-8fc1-7449ed254236
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: 0d0f3e16-375e-46f6-9055-80c3d720feea
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: 3f43126e-ade1-45be-97fc-93df8e31aa62
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 04051aae-30e1-4c00-96e8-917fbe3c8f52
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: 32954e35-e9f7-48b7-b98d-955951a45b6d
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_1yr_pct
+		dataType: double
+		lineageTag: 2e66b6d1-762f-4fcb-a076-b8022c48d6ba
+		summarizeBy: sum
+		sourceColumn: return_1yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_3yr_pct
+		dataType: double
+		lineageTag: f4270969-975d-474f-b61c-273080d3a572
+		summarizeBy: sum
+		sourceColumn: return_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_5yr_pct
+		dataType: double
+		lineageTag: f5ce7a97-cdec-4fcf-91fa-1c808c31e580
+		summarizeBy: sum
+		sourceColumn: return_5yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column benchmark_3yr_pct
+		dataType: double
+		lineageTag: 1963ca12-68d0-4f42-b0a5-a45425bc0d48
+		summarizeBy: sum
+		sourceColumn: benchmark_3yr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alpha
+		dataType: double
+		lineageTag: 8969ee86-25ab-4d0c-9e09-8c473aacaae2
+		summarizeBy: sum
+		sourceColumn: alpha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beta
+		dataType: double
+		lineageTag: 4b557761-2329-4983-aee1-e9048b7a3086
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sharpe_ratio
+		dataType: double
+		lineageTag: 3a92d8ba-2162-4d9b-a05a-a3c45caea3e5
+		summarizeBy: sum
+		sourceColumn: sharpe_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sortino_ratio
+		dataType: double
+		lineageTag: 2dde0edf-acf6-4356-ad56-5e15260ed11d
+		summarizeBy: sum
+		sourceColumn: sortino_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column std_dev_ann_pct
+		dataType: double
+		lineageTag: cd823e94-ccbe-4954-84ea-5b9988858fd3
+		summarizeBy: sum
+		sourceColumn: std_dev_ann_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_drawdown_pct
+		dataType: double
+		lineageTag: 0be4a58d-18f3-470c-b37c-ca994e61fc8b
+		summarizeBy: sum
+		sourceColumn: max_drawdown_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aum_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: cde9f1ed-1f93-41a0-b511-cfa6508a6691
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: 834fc160-8a1e-49a9-8b5b-33a09e4aeb89
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column morningstar_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: c84fdb06-b267-4af3-b557-49e05ae1a9e8
+		summarizeBy: sum
+		sourceColumn: morningstar_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_grade
+		dataType: string
+		lineageTag: 9858a9a2-fafa-43ac-9993-10844ef05bb9
+		summarizeBy: none
+		sourceColumn: risk_grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_1yr_pct_invalid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0bad30ab-e727-4225-a89d-db1951d2a6e7
+		summarizeBy: none
+		sourceColumn: return_1yr_pct_invalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_3yr_pct_invalid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: afea6091-d73c-416e-934c-952cd88a3ad2
+		summarizeBy: none
+		sourceColumn: return_3yr_pct_invalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_5yr_pct_invalid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2444e150-82ba-41e3-95d6-1d1183a8fbb4
+		summarizeBy: none
+		sourceColumn: return_5yr_pct_invalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47828332-9d5c-41b0-abaf-6869d133bf21
+		summarizeBy: none
+		sourceColumn: expense_ratio_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	partition scheme_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\scheme_performance.csv"),[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"scheme_name", type text}, {"fund_house", type text}, {"category", type text}, {"plan", type text}, {"return_1yr_pct", type number}, {"return_3yr_pct", type number}, {"return_5yr_pct", type number}, {"benchmark_3yr_pct", type number}, {"alpha", type number}, {"beta", type number}, {"sharpe_ratio", type number}, {"sortino_ratio", type number}, {"std_dev_ann_pct", type number}, {"max_drawdown_pct", type number}, {"aum_crore", Int64.Type}, {"expense_ratio_pct", type number}, {"morningstar_rating", Int64.Type}, {"risk_grade", type text}, {"return_1yr_pct_invalid", type logical}, {"return_3yr_pct_invalid", type logical}, {"return_5yr_pct_invalid", type logical}, {"expense_ratio_anomaly", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+

@@ -1,0 +1,97 @@
+table monthly_sip_inflows
+	lineageTag: ac8fdff7-fdc4-4f26-b7fd-d8f984b7def2
+
+	measure 'Latest SIP Inflows (Cr)' = ```
+			
+			VAR LatestMonth =
+			    CALCULATE(
+			        MAX('monthly_sip_inflows'[month]),
+			        ALL('monthly_sip_inflows')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('monthly_sip_inflows'[sip_inflow_crore]),
+			        'monthly_sip_inflows'[month] = LatestMonth
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: eee401f2-266a-474c-83b7-a929554a7475
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 819563a3-521d-4aec-a207-85f2cb0ef183
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: cf280426-eb52-4020-a8a1-78ab3aec4d2c
+			defaultHierarchy: LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sip_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: bdfc9034-4cef-4375-b5c3-d0c58e8ea2c3
+		summarizeBy: sum
+		sourceColumn: sip_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_sip_accounts_crore
+		dataType: double
+		lineageTag: e9596af9-ebc1-4237-88d8-45b528b63c8a
+		summarizeBy: sum
+		sourceColumn: active_sip_accounts_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_sip_accounts_lakh
+		dataType: double
+		lineageTag: e797f5b5-4591-42f9-8d59-a0b1d5a01713
+		summarizeBy: sum
+		sourceColumn: new_sip_accounts_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sip_aum_lakh_crore
+		dataType: double
+		lineageTag: f64ed25e-2eb4-4184-b556-b7e51c03e47b
+		summarizeBy: sum
+		sourceColumn: sip_aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yoy_growth_pct
+		dataType: double
+		lineageTag: 92d1c161-2aef-4448-a555-89a7ca6cc105
+		summarizeBy: sum
+		sourceColumn: yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition monthly_sip_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\monthly_sip_inflows.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

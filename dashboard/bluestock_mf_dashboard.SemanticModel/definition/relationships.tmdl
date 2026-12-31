@@ -1,0 +1,63 @@
+relationship 4489450d-87ee-4c0c-a253-d036ff4de787
+	joinOnDateBehavior: datePartOnly
+	fromColumn: aum_by_fund_house.date
+	toColumn: LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.Date
+
+relationship efadd887-71df-4247-8942-d35b5c684855
+	joinOnDateBehavior: datePartOnly
+	fromColumn: benchmark_indices.date
+	toColumn: LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.Date
+
+relationship 70f8018f-1f5a-4ddc-9d48-462903548d88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: category_inflows.month
+	toColumn: LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71.Date
+
+relationship 621103b4-d6a3-4159-b8b5-6d4f8833e79d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fund_master.launch_date
+	toColumn: LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93.Date
+
+relationship e487aa91-438a-47cf-abb4-d79a62599abd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: industry_folio_count.month
+	toColumn: LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.Date
+
+relationship f52ad86b-3f08-41df-93a1-7afd83bd0f98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: investor_transactions.transaction_date
+	toColumn: LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.Date
+
+relationship AutoDetected_5b5f4343-9efb-4cde-930c-21f70309140b
+	fromColumn: investor_transactions.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship cf280426-eb52-4020-a8a1-78ab3aec4d2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: monthly_sip_inflows.month
+	toColumn: LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.Date
+
+relationship 5beeb6b2-6d10-44ef-a63e-2f9cedc320fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: nav_history.date
+	toColumn: LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.Date
+
+relationship AutoDetected_cde59798-39e8-4478-84f6-1ce342351754
+	fromColumn: nav_history.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship e1f4fcc0-2f38-4ffa-a9a9-ddc3c6b4b22c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: portfolio_holdings.portfolio_date
+	toColumn: LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c.Date
+
+relationship AutoDetected_5fea24cb-91c6-436d-81c9-dad9fa3d8f36
+	fromColumn: portfolio_holdings.amfi_code
+	toColumn: fund_master.amfi_code
+
+relationship AutoDetected_a8c27734-1d33-4aa0-9cd0-706ebc747ce3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: scheme_performance.amfi_code
+	toColumn: fund_master.amfi_code
+

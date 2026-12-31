@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fa3b3e850db1d16ce02e",
+  "position": {
+    "x": 416.00001525878906,
+    "y": 56.272334720611639,
+    "z": 0,
+    "height": 283.46674663775406,
+    "width": 280.63207917137652,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "Total AUM (Lakh Cr)"
+                }
+              },
+              "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+              "nativeQueryRef": "Total AUM (Lakh Cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "88df459962d2054abe8b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

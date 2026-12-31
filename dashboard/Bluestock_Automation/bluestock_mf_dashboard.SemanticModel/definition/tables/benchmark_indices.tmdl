@@ -1,0 +1,49 @@
+table benchmark_indices
+	lineageTag: f9a76084-0877-474f-9227-806adeab3550
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c1816d0-8abf-49a4-ab63-b28c6aa55eb2
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: efadd887-71df-4247-8942-d35b5c684855
+			defaultHierarchy: LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column index_name
+		dataType: string
+		lineageTag: 54952325-fd9d-4f96-aae4-0eeceb7aed24
+		summarizeBy: none
+		sourceColumn: index_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column close_value
+		dataType: double
+		lineageTag: 1e54a0ed-8cb1-4ada-8b39-0a746c84c9e5
+		summarizeBy: sum
+		sourceColumn: close_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition benchmark_indices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\benchmark_indices.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"index_name", type text}, {"close_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

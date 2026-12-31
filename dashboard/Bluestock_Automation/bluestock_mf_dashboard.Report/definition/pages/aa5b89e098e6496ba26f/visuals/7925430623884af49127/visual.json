@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7925430623884af49127",
+  "position": {
+    "x": 330,
+    "y": 120,
+    "z": 1000,
+    "height": 400,
+    "width": 750,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "investor_transactions"
+                    }
+                  },
+                  "Property": "state"
+                }
+              },
+              "queryRef": "investor_transactions.state",
+              "nativeQueryRef": "state",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "investor_transactions"
+                        }
+                      },
+                      "Property": "amount_inr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(investor_transactions.amount_inr)",
+              "nativeQueryRef": "Sum of amount_inr"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

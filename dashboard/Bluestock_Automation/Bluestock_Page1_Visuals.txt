@@ -1,0 +1,301 @@
+
+=================================================================
+PAGE: edf3c9d21c2e3c55caa8
+=================================================================
+
+-------------------------------------------------------
+VISUAL ID: 57930902e70be4c57335
+VISUAL TYPE: clusteredBarChart
+
+FIELD CONFIGURATION:
+{
+  "Category": {
+    "projections": [
+      {
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "fund_house"
+          }
+        },
+        "queryRef": "aum_by_fund_house.fund_house",
+        "nativeQueryRef": "fund_house",
+        "active": true
+      }
+    ]
+  },
+  "Y": {
+    "projections": [
+      {
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+        "nativeQueryRef": "Total AUM (Lakh Cr)"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}
+
+-------------------------------------------------------
+VISUAL ID: 69b8c6d9a070068b1eba
+VISUAL TYPE: textbox
+
+FIELD CONFIGURATION:
+{}
+
+FORMATTING OBJECTS:
+{
+  "general": [
+    {
+      "properties": {
+        "paragraphs": [
+          {
+            "textRuns": [
+              {
+                "value": "BLUESTOCK | MUTUAL FUND INDUSTRY OVERVIEW",
+                "textStyle": {
+                  "fontWeight": "bold",
+                  "fontSize": "20pt"
+                }
+              }
+            ],
+            "horizontalTextAlignment": "center"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+-------------------------------------------------------
+VISUAL ID: 76cc4340ca6504860976
+VISUAL TYPE: slicer
+
+FIELD CONFIGURATION:
+{
+  "Values": {
+    "projections": [
+      {
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "fund_house"
+          }
+        },
+        "queryRef": "aum_by_fund_house.fund_house",
+        "nativeQueryRef": "fund_house",
+        "active": true
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{
+  "data": [
+    {
+      "properties": {
+        "mode": {
+          "expr": {
+            "Literal": {
+              "Value": "'Basic'"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "general": [
+    {
+      "properties": {}
+    }
+  ]
+}
+
+-------------------------------------------------------
+VISUAL ID: 92f86c312026c8dc8a58
+VISUAL TYPE: cardVisual
+
+FIELD CONFIGURATION:
+{
+  "Data": {
+    "projections": [
+      {
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total Schemes"
+          }
+        },
+        "queryRef": "aum_by_fund_house.Total Schemes",
+        "nativeQueryRef": "Total Schemes"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}
+
+-------------------------------------------------------
+VISUAL ID: ad5bea2b9ee0cb005958
+VISUAL TYPE: cardVisual
+
+FIELD CONFIGURATION:
+{
+  "Data": {
+    "projections": [
+      {
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "monthly_sip_inflows"
+              }
+            },
+            "Property": "Latest SIP Inflows (Cr)"
+          }
+        },
+        "queryRef": "monthly_sip_inflows.Latest SIP Inflows (Cr)",
+        "nativeQueryRef": "Latest SIP Inflows (Cr)"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}
+
+-------------------------------------------------------
+VISUAL ID: b97f11fa84792d70750e
+VISUAL TYPE: cardVisual
+
+FIELD CONFIGURATION:
+{
+  "Data": {
+    "projections": [
+      {
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "industry_folio_count"
+              }
+            },
+            "Property": "Latest Total Folios (Cr)"
+          }
+        },
+        "queryRef": "industry_folio_count.Latest Total Folios (Cr)",
+        "nativeQueryRef": "Latest Total Folios (Cr)"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}
+
+-------------------------------------------------------
+VISUAL ID: c00122be7e4ad6893030
+VISUAL TYPE: lineChart
+
+FIELD CONFIGURATION:
+{
+  "Category": {
+    "projections": [
+      {
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "date"
+          }
+        },
+        "queryRef": "aum_by_fund_house.date",
+        "nativeQueryRef": "date",
+        "active": true
+      }
+    ]
+  },
+  "Y": {
+    "projections": [
+      {
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "aum_by_fund_house"
+                  }
+                },
+                "Property": "aum_lakh_crore"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "queryRef": "Sum(aum_by_fund_house.aum_lakh_crore)",
+        "nativeQueryRef": "Sum of aum_lakh_crore"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}
+
+-------------------------------------------------------
+VISUAL ID: fa3b3e850db1d16ce02e
+VISUAL TYPE: cardVisual
+
+FIELD CONFIGURATION:
+{
+  "Data": {
+    "projections": [
+      {
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+        "nativeQueryRef": "Total AUM (Lakh Cr)"
+      }
+    ]
+  }
+}
+
+FORMATTING OBJECTS:
+{}

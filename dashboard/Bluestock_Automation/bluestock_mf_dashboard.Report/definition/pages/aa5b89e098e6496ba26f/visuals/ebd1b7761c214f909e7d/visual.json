@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ebd1b7761c214f909e7d",
+  "position": {
+    "x": 1110,
+    "y": 560,
+    "z": 1000,
+    "height": 420,
+    "width": 770,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "investor_transactions"
+                    }
+                  },
+                  "Property": "transaction_date"
+                }
+              },
+              "queryRef": "investor_transactions.transaction_date",
+              "nativeQueryRef": "transaction_date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "investor_transactions"
+                        }
+                      },
+                      "Property": "investor_id"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Count(investor_transactions.investor_id)",
+              "nativeQueryRef": "Count of investor_id"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

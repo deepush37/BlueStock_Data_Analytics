@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6aa9fa82bf9f426a8dd6",
+  "position": {
+    "x": 1360,
+    "y": 120,
+    "z": 3100,
+    "width": 520,
+    "height": 440,
+    "tabOrder": 3100
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "nav_history"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "nav_history.date",
+              "nativeQueryRef": "date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "nav_history"
+                        }
+                      },
+                      "Property": "nav"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "1(nav_history.nav)",
+              "nativeQueryRef": "nav"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_master"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "fund_master.scheme_name",
+              "nativeQueryRef": "scheme_name"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

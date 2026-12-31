@@ -1,0 +1,373 @@
+
+======================================================================
+VISUAL ID: 57930902e70be4c57335
+======================================================================
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "57930902e70be4c57335",
+  "position": {
+    "x": 1110,
+    "y": 370,
+    "z": 4000,
+    "height": 650,
+    "width": 770,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "aum_by_fund_house.fund_house",
+              "nativeQueryRef": "fund_house",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "Total AUM (Lakh Cr)"
+                }
+              },
+              "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+              "nativeQueryRef": "Total AUM (Lakh Cr)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "aum_by_fund_house"
+                  }
+                },
+                "Property": "Total AUM (Lakh Cr)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "13a4c6c01a1d5e2c371a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "fund_house"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e295478a0384a501c105",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
+
+======================================================================
+VISUAL ID: c00122be7e4ad6893030
+======================================================================
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c00122be7e4ad6893030",
+  "position": {
+    "x": 330,
+    "y": 370,
+    "z": 3000,
+    "height": 650,
+    "width": 750,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "aum_by_fund_house.date",
+              "nativeQueryRef": "date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "aum_by_fund_house"
+                        }
+                      },
+                      "Property": "aum_lakh_crore"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(aum_by_fund_house.aum_lakh_crore)",
+              "nativeQueryRef": "Sum of aum_lakh_crore"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "aum_by_fund_house"
+                  }
+                },
+                "Property": "date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d026ab15206148207eb9",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "aum_by_fund_house"
+                  }
+                },
+                "Property": "aum_lakh_crore"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7146fd5a69b3d36ee2aa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "date"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
+
+======================================================================
+VISUAL ID: fa3b3e850db1d16ce02e
+======================================================================
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fa3b3e850db1d16ce02e",
+  "position": {
+    "x": 40,
+    "y": 120,
+    "z": 1000,
+    "height": 190,
+    "width": 430,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "Total AUM (Lakh Cr)"
+                }
+              },
+              "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+              "nativeQueryRef": "Total AUM (Lakh Cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "88df459962d2054abe8b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
+
+======================================================================
+VISUAL ID: 76cc4340ca6504860976
+======================================================================
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "76cc4340ca6504860976",
+  "position": {
+    "x": 40,
+    "y": 370,
+    "z": 2000,
+    "height": 650,
+    "width": 260,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "aum_by_fund_house.fund_house",
+              "nativeQueryRef": "fund_house",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7102446720084e178060",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "fund_house"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

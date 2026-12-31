@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "57930902e70be4c57335",
+  "position": {
+    "x": 973.3333740234375,
+    "y": 349.3333740234375,
+    "z": 4001,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 4001
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "aum_by_fund_house.fund_house",
+              "nativeQueryRef": "fund_house",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "aum_by_fund_house"
+                    }
+                  },
+                  "Property": "Total AUM (Lakh Cr)"
+                }
+              },
+              "queryRef": "aum_by_fund_house.Total AUM (Lakh Cr)",
+              "nativeQueryRef": "Total AUM (Lakh Cr)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "aum_by_fund_house"
+                  }
+                },
+                "Property": "Total AUM (Lakh Cr)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "13a4c6c01a1d5e2c371a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "fund_house"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e295478a0384a501c105",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "aum_by_fund_house"
+              }
+            },
+            "Property": "Total AUM (Lakh Cr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

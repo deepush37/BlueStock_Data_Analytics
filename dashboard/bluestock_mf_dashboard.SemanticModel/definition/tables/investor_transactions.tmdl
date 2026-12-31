@@ -1,0 +1,149 @@
+table investor_transactions
+	lineageTag: 30c92651-812e-4a5f-a2d5-2ac388aa180b
+
+	column investor_id
+		dataType: string
+		lineageTag: 4524e3c6-503e-44fb-8357-4d6e7cd46c2a
+		summarizeBy: none
+		sourceColumn: investor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 455f0b23-9c5a-4cf3-8256-410a49794e25
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		variation Variation
+			isDefault
+			relationship: f52ad86b-3f08-41df-93a1-7afd83bd0f98
+			defaultHierarchy: LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f8620e-4160-4cf2-9312-5be6dfdd6f4a
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 5dd9430e-f29d-4ddd-a8eb-b150755bc695
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_inr
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b9c562-9c74-432d-adf8-b582a78d81c4
+		summarizeBy: sum
+		sourceColumn: amount_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 55684b2e-a8cd-44f5-b3fa-ffe9de20b588
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 7a00c43a-f603-4550-965e-f74310a7e2c3
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_tier
+		dataType: string
+		lineageTag: 38aafc01-98b3-40b9-a0d0-e079a44f8071
+		summarizeBy: none
+		sourceColumn: city_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: fa7efa0e-b9c2-4536-8de6-5c5fe6afaf8c
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: c478ea2f-9a3e-4099-bfdb-6baa0ec613c7
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_income_lakh
+		dataType: double
+		lineageTag: 01b14e59-358a-43d1-a32d-b6e20fa47df4
+		summarizeBy: sum
+		sourceColumn: annual_income_lakh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_mode
+		dataType: string
+		lineageTag: 2082e476-3ce3-4575-a730-802d0d465ef9
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_status
+		dataType: string
+		lineageTag: 6b8ee649-eab8-4c12-9af5-59e20e612a86
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_transaction_type
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9ae992dd-eb03-4b16-a13e-68598ab6d603
+		summarizeBy: none
+		sourceColumn: invalid_transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_kyc
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7bc48565-f460-47f3-aee0-06002eba79cf
+		summarizeBy: none
+		sourceColumn: invalid_kyc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition investor_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\investor_transactions.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}, {"invalid_transaction_type", type logical}, {"invalid_kyc", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

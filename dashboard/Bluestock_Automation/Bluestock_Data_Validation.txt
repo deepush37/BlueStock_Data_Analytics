@@ -1,0 +1,176 @@
+
+============================================================
+aum_by_fund_house.csv
+============================================================
+Total rows: 90
+Columns: ['date', 'fund_house', 'aum_lakh_crore', 'aum_crore', 'num_schemes']
+
+date
+Unique values: 9
+Blank values: 0
+Sample values: 2022-03-31, 2022-09-30, 2023-03-31, 2023-09-30, 2024-03-31, 2024-09-30, 2024-12-31, 2025-03-31, 2025-12-31
+First value: 2022-03-31
+Last value: 2025-12-31
+
+fund_house
+Unique values: 10
+Blank values: 0
+Sample values: Aditya Birla Sun Life MF, Axis Mutual Fund, DSP Mutual Fund, HDFC Mutual Fund, ICICI Prudential MF, Kotak Mahindra MF, Mirae Asset MF, Nippon India MF, SBI Mutual Fund, UTI Mutual Fund
+
+============================================================
+benchmark_indices.csv
+============================================================
+Total rows: 8050
+Columns: ['date', 'index_name', 'close_value']
+
+date
+Unique values: 1150
+Blank values: 0
+Sample values: 2022-01-03, 2022-01-04, 2022-01-05, 2022-01-06, 2022-01-07, 2022-01-10, 2022-01-11, 2022-01-12, 2022-01-13, 2022-01-14, 2022-01-17, 2022-01-18, 2022-01-19, 2022-01-20, 2022-01-21, 2022-01-24, 2022-01-25, 2022-01-26, 2022-01-27, 2022-01-28, 2022-01-31, 2022-02-01, 2022-02-02, 2022-02-03, 2022-02-04
+First value: 2022-01-03
+Last value: 2026-05-29
+
+index_name
+Unique values: 7
+Blank values: 0
+Sample values: BSE_SMALLCAP, CRISIL_GILT, CRISIL_LIQUID, NIFTY100, NIFTY50, NIFTY500, NIFTY_MIDCAP150
+
+============================================================
+category_inflows.csv
+============================================================
+Total rows: 144
+Columns: ['month', 'category', 'net_inflow_crore']
+
+month
+Unique values: 12
+Blank values: 0
+Sample values: 2024-04, 2024-05, 2024-06, 2024-07, 2024-08, 2024-09, 2024-10, 2024-11, 2024-12, 2025-01, 2025-02, 2025-03
+First value: 2024-04
+Last value: 2025-03
+
+category
+Unique values: 12
+Blank values: 0
+Sample values: ELSS, Flexi Cap, Gilt, Hybrid, Large & Mid Cap, Large Cap, Liquid, Mid Cap, Sectoral/Thematic, Short Duration, Small Cap, Value/Contra
+
+============================================================
+fund_master.csv
+============================================================
+Total rows: 40
+Columns: ['amfi_code', 'fund_house', 'scheme_name', 'category', 'sub_category', 'plan', 'launch_date', 'benchmark', 'expense_ratio_pct', 'exit_load_pct', 'min_sip_amount', 'min_lumpsum_amount', 'fund_manager', 'risk_category', 'sebi_category_code']
+
+category
+Unique values: 2
+Blank values: 0
+Sample values: Debt, Equity
+
+sub_category
+Unique values: 12
+Blank values: 0
+Sample values: ELSS, Flexi Cap, Gilt, Index, Index/ETF, Large & Mid Cap, Large Cap, Liquid, Mid Cap, Short Duration, Small Cap, Value
+
+plan
+Unique values: 2
+Blank values: 0
+Sample values: Direct, Regular
+
+benchmark
+Unique values: 10
+Blank values: 0
+Sample values: BSE 250 SmallCap TRI, CRISIL Dynamic Gilt Index, CRISIL Liquid Fund AI Index, CRISIL Short Term Bond Index, NIFTY 100 TRI, NIFTY 50 TRI, NIFTY 500 TRI, NIFTY Large Midcap 250 TRI, NIFTY Midcap 150 TRI, NIFTY Midcap 50 TRI
+
+risk_category
+Unique values: 5
+Blank values: 0
+Sample values: High, Low, Moderate, Moderately High, Very High
+
+============================================================
+industry_folio_count.csv
+============================================================
+Total rows: 21
+Columns: ['month', 'total_folios_crore', 'equity_folios_crore', 'debt_folios_crore', 'hybrid_folios_crore', 'others_folios_crore']
+
+month
+Unique values: 21
+Blank values: 0
+Sample values: 2022-01, 2022-04, 2022-07, 2022-10, 2023-01, 2023-04, 2023-07, 2023-10, 2024-01, 2024-04, 2024-07, 2024-10, 2024-12, 2025-01, 2025-03, 2025-04, 2025-07, 2025-08, 2025-09, 2025-10, 2025-12
+First value: 2022-01
+Last value: 2025-12
+
+============================================================
+investor_transactions.csv
+============================================================
+Total rows: 32778
+Columns: ['investor_id', 'transaction_date', 'amfi_code', 'transaction_type', 'amount_inr', 'state', 'city', 'city_tier', 'age_group', 'gender', 'annual_income_lakh', 'payment_mode', 'kyc_status', 'invalid_transaction_type', 'invalid_kyc']
+
+transaction_type
+Unique values: 3
+Blank values: 0
+Sample values: Lumpsum, Redemption, SIP
+
+state
+Unique values: 12
+Blank values: 0
+Sample values: Delhi, Gujarat, Haryana, Karnataka, Madhya Pradesh, Maharashtra, Punjab, Rajasthan, Tamil Nadu, Telangana, Uttar Pradesh, West Bengal
+
+city_tier
+Unique values: 2
+Blank values: 0
+Sample values: B30, T30
+
+age_group
+Unique values: 5
+Blank values: 0
+Sample values: 18-25, 26-35, 36-45, 46-55, 56+
+
+kyc_status
+Unique values: 2
+Blank values: 0
+Sample values: PENDING, VERIFIED
+
+============================================================
+monthly_sip_inflows.csv
+============================================================
+Total rows: 48
+Columns: ['month', 'sip_inflow_crore', 'active_sip_accounts_crore', 'new_sip_accounts_lakh', 'sip_aum_lakh_crore', 'yoy_growth_pct']
+
+month
+Unique values: 48
+Blank values: 0
+Sample values: 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07, 2022-08, 2022-09, 2022-10, 2022-11, 2022-12, 2023-01, 2023-02, 2023-03, 2023-04, 2023-05, 2023-06, 2023-07, 2023-08, 2023-09, 2023-10, 2023-11, 2023-12, 2024-01
+First value: 2022-01
+Last value: 2025-12
+
+============================================================
+nav_history.csv
+============================================================
+Total rows: 46000
+Columns: ['amfi_code', 'date', 'nav', 'invalid_nav']
+
+date
+Unique values: 1150
+Blank values: 0
+Sample values: 2022-01-03, 2022-01-04, 2022-01-05, 2022-01-06, 2022-01-07, 2022-01-10, 2022-01-11, 2022-01-12, 2022-01-13, 2022-01-14, 2022-01-17, 2022-01-18, 2022-01-19, 2022-01-20, 2022-01-21, 2022-01-24, 2022-01-25, 2022-01-26, 2022-01-27, 2022-01-28, 2022-01-31, 2022-02-01, 2022-02-02, 2022-02-03, 2022-02-04
+First value: 2022-01-03
+Last value: 2026-05-29
+
+============================================================
+scheme_performance.csv
+============================================================
+Total rows: 40
+Columns: ['amfi_code', 'scheme_name', 'fund_house', 'category', 'plan', 'return_1yr_pct', 'return_3yr_pct', 'return_5yr_pct', 'benchmark_3yr_pct', 'alpha', 'beta', 'sharpe_ratio', 'sortino_ratio', 'std_dev_ann_pct', 'max_drawdown_pct', 'aum_crore', 'expense_ratio_pct', 'morningstar_rating', 'risk_grade', 'return_1yr_pct_invalid', 'return_3yr_pct_invalid', 'return_5yr_pct_invalid', 'expense_ratio_anomaly']
+
+category
+Unique values: 12
+Blank values: 0
+Sample values: ELSS, Flexi Cap, Gilt, Index, Index/ETF, Large & Mid Cap, Large Cap, Liquid, Mid Cap, Short Duration, Small Cap, Value
+
+plan
+Unique values: 2
+Blank values: 0
+Sample values: Direct, Regular
+
+risk_grade
+Unique values: 5
+Blank values: 0
+Sample values: High, Low, Moderate, Moderately High, Very High

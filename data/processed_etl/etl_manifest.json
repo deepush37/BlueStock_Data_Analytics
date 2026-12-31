@@ -1,0 +1,87 @@
+{
+    "execution_time": "2026-12-31T20:28:26.362644",
+    "status": "SUCCESS",
+    "datasets": [
+        {
+            "dataset": "fund_master",
+            "source_rows": 40,
+            "clean_rows": 40,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\fund_master.csv"
+        },
+        {
+            "dataset": "nav_history",
+            "source_rows": 46000,
+            "clean_rows": 46000,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\nav_history.csv"
+        },
+        {
+            "dataset": "aum_by_fund_house",
+            "source_rows": 90,
+            "clean_rows": 90,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\aum_by_fund_house.csv"
+        },
+        {
+            "dataset": "monthly_sip_inflows",
+            "source_rows": 48,
+            "clean_rows": 48,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\monthly_sip_inflows.csv"
+        },
+        {
+            "dataset": "category_inflows",
+            "source_rows": 144,
+            "clean_rows": 144,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\category_inflows.csv"
+        },
+        {
+            "dataset": "industry_folio_count",
+            "source_rows": 21,
+            "clean_rows": 21,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\industry_folio_count.csv"
+        },
+        {
+            "dataset": "scheme_performance",
+            "source_rows": 40,
+            "clean_rows": 40,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\scheme_performance.csv"
+        },
+        {
+            "dataset": "investor_transactions",
+            "source_rows": 32778,
+            "clean_rows": 32778,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\investor_transactions.csv"
+        },
+        {
+            "dataset": "portfolio_holdings",
+            "source_rows": 322,
+            "clean_rows": 322,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\portfolio_holdings.csv"
+        },
+        {
+            "dataset": "benchmark_indices",
+            "source_rows": 8050,
+            "clean_rows": 8050,
+            "rejected_rows": 0,
+            "duplicates_removed": 0,
+            "output": "D:\\BlueStock_Data_Analytics\\data\\processed_etl\\benchmark_indices.csv"
+        }
+    ],
+    "individual_nav_rows": 20618
+}

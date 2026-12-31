@@ -1,0 +1,35 @@
+2026-12-31 20:28:25,934 | INFO | =======================================================
+2026-12-31 20:28:25,935 | INFO | BLUESTOCK ETL PIPELINE STARTED
+2026-12-31 20:28:25,935 | INFO | =======================================================
+2026-12-31 20:28:25,938 | INFO | Reading 1788499983024-b042c300-01_fund_master.csv
+2026-12-31 20:28:25,971 | INFO | fund_master | source=40 | clean=40 | rejected=0
+2026-12-31 20:28:25,972 | INFO | Reading 1788499983331-4389156d-02_nav_history.csv
+2026-12-31 20:28:26,062 | INFO | nav_history | source=46000 | clean=46000 | rejected=0
+2026-12-31 20:28:26,063 | INFO | Reading 1788499984134-b0cbf625-03_aum_by_fund_house.csv
+2026-12-31 20:28:26,070 | INFO | aum_by_fund_house | source=90 | clean=90 | rejected=0
+2026-12-31 20:28:26,071 | INFO | Reading 1788499984405-d702a6c6-04_monthly_sip_inflows.csv
+2026-12-31 20:28:26,076 | INFO | monthly_sip_inflows | source=48 | clean=48 | rejected=0
+2026-12-31 20:28:26,077 | INFO | Reading 1788499984721-4b860901-05_category_inflows.csv
+2026-12-31 20:28:26,081 | INFO | category_inflows | source=144 | clean=144 | rejected=0
+2026-12-31 20:28:26,082 | INFO | Reading 1788499985036-da4a0c4a-06_industry_folio_count.csv
+2026-12-31 20:28:26,087 | INFO | industry_folio_count | source=21 | clean=21 | rejected=0
+2026-12-31 20:28:26,088 | INFO | Reading 1788499985420-bb134abf-07_scheme_performance.csv
+2026-12-31 20:28:26,096 | INFO | scheme_performance | source=40 | clean=40 | rejected=0
+2026-12-31 20:28:26,096 | INFO | Reading 1788499980509-304c1255-08_investor_transactions.csv
+2026-12-31 20:28:26,261 | INFO | investor_transactions | source=32778 | clean=32778 | rejected=0
+2026-12-31 20:28:26,265 | INFO | Reading 1788499982117-e3d6ab98-09_portfolio_holdings.csv
+2026-12-31 20:28:26,277 | INFO | portfolio_holdings | source=322 | clean=322 | rejected=0
+2026-12-31 20:28:26,278 | INFO | Reading 1788499982615-f9647ab2-10_benchmark_indices.csv
+2026-12-31 20:28:26,299 | INFO | benchmark_indices | source=8050 | clean=8050 | rejected=0
+2026-12-31 20:28:26,300 | INFO | Reading individual NAV: Axis_Bluechip_nav.csv
+2026-12-31 20:28:26,307 | INFO | Reading individual NAV: hdfc_top100_nav.csv
+2026-12-31 20:28:26,312 | INFO | Reading individual NAV: ICICI_Bluechip_nav.csv
+2026-12-31 20:28:26,319 | INFO | Reading individual NAV: Kotak_Bluechip_nav.csv
+2026-12-31 20:28:26,325 | INFO | Reading individual NAV: Nippon_LargeCap_nav.csv
+2026-12-31 20:28:26,331 | INFO | Reading individual NAV: SBI_Bluechip_nav.csv
+2026-12-31 20:28:26,362 | INFO | Individual NAV combined rows: 20618
+2026-12-31 20:28:26,363 | INFO | =======================================================
+2026-12-31 20:28:26,363 | INFO | ETL PIPELINE COMPLETED SUCCESSFULLY
+2026-12-31 20:28:26,363 | INFO | Output folder: D:\BlueStock_Data_Analytics\data\processed_etl
+2026-12-31 20:28:26,364 | INFO | Manifest: D:\BlueStock_Data_Analytics\data\processed_etl\etl_manifest.json
+2026-12-31 20:28:26,364 | INFO | =======================================================

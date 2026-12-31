@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "dc32317d66044727985f",
+  "position": {
+    "x": 330,
+    "y": 590,
+    "z": 4000,
+    "width": 1540,
+    "height": 430,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "scheme_performance.scheme_name",
+              "nativeQueryRef": "scheme_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "fund_house"
+                }
+              },
+              "queryRef": "scheme_performance.fund_house",
+              "nativeQueryRef": "fund_house"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "scheme_performance.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "return_1yr_pct"
+                }
+              },
+              "queryRef": "scheme_performance.return_1yr_pct",
+              "nativeQueryRef": "return_1yr_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "return_3yr_pct"
+                }
+              },
+              "queryRef": "scheme_performance.return_3yr_pct",
+              "nativeQueryRef": "return_3yr_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "return_5yr_pct"
+                }
+              },
+              "queryRef": "scheme_performance.return_5yr_pct",
+              "nativeQueryRef": "return_5yr_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "sharpe_ratio"
+                }
+              },
+              "queryRef": "scheme_performance.sharpe_ratio",
+              "nativeQueryRef": "sharpe_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "std_dev_ann_pct"
+                }
+              },
+              "queryRef": "scheme_performance.std_dev_ann_pct",
+              "nativeQueryRef": "std_dev_ann_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "aum_crore"
+                }
+              },
+              "queryRef": "scheme_performance.aum_crore",
+              "nativeQueryRef": "aum_crore"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

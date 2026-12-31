@@ -1,0 +1,99 @@
+table industry_folio_count
+	lineageTag: 0ec52c8f-f21a-4c0f-8a8c-280062fa5867
+
+	measure 'Latest Total Folios (Cr)' = ```
+			
+			VAR LatestMonth =
+			    CALCULATE(
+			        MAX('industry_folio_count'[month]),
+			        ALL('industry_folio_count')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('industry_folio_count'[total_folios_crore]),
+			        'industry_folio_count'[month] = LatestMonth
+			    )
+			
+			```
+		lineageTag: bbde6fd9-8a95-4d34-97bb-2f245a70bd93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2e3a9f91-ee46-4c58-a539-dd08aefdfcc5
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: e487aa91-438a-47cf-abb4-d79a62599abd
+			defaultHierarchy: LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_folios_crore
+		dataType: double
+		lineageTag: 509bd73f-c1a4-44e5-92c8-6a8cb844ff43
+		summarizeBy: sum
+		sourceColumn: total_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equity_folios_crore
+		dataType: double
+		lineageTag: 98c048a8-5833-4f60-905b-39d39cc56dc2
+		summarizeBy: sum
+		sourceColumn: equity_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debt_folios_crore
+		dataType: double
+		lineageTag: 8d733cfc-2eb9-4dd5-94b3-11c07f6b82ec
+		summarizeBy: sum
+		sourceColumn: debt_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hybrid_folios_crore
+		dataType: double
+		lineageTag: 2d1ce41f-eb8f-4bb0-be2b-731544ad2f6a
+		summarizeBy: sum
+		sourceColumn: hybrid_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column others_folios_crore
+		dataType: double
+		lineageTag: a3630136-8f9b-4be4-baec-4256ae1899f0
+		summarizeBy: sum
+		sourceColumn: others_folios_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition industry_folio_count = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\industry_folio_count.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

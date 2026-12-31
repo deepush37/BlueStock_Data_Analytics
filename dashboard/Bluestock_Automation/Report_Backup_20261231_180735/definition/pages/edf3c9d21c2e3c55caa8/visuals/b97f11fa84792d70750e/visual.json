@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b97f11fa84792d70750e",
+  "position": {
+    "x": 416,
+    "y": 336,
+    "z": 2000,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "industry_folio_count"
+                    }
+                  },
+                  "Property": "Latest Total Folios (Cr)"
+                }
+              },
+              "queryRef": "industry_folio_count.Latest Total Folios (Cr)",
+              "nativeQueryRef": "Latest Total Folios (Cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "925263b026021bd00009",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "industry_folio_count"
+              }
+            },
+            "Property": "Latest Total Folios (Cr)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

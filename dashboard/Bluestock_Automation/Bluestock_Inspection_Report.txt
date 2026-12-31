@@ -1,0 +1,177 @@
+BLUESTOCK POWER BI PROJECT INSPECTION
+=======================================================
+Project folder: D:\BlueStock_Data_Analytics\dashboard\Bluestock_Automation
+
+1. PROJECT FILES
+-------------------------------------------------------
+bluestock_mf_dashboard.pbip (194 bytes)
+bluestock_mf_dashboard.Report\.pbi\localSettings.json (924 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\page.json (262 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\57930902e70be4c57335\visual.json (2,749 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\69b8c6d9a070068b1eba\visual.json (943 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\76cc4340ca6504860976\visual.json (1,729 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\92f86c312026c8dc8a58\visual.json (993 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\ad5bea2b9ee0cb005958\visual.json (1,027 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\b97f11fa84792d70750e\visual.json (1,404 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\c00122be7e4ad6893030\visual.json (3,009 bytes)
+bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\fa3b3e850db1d16ce02e\visual.json (1,429 bytes)
+bluestock_mf_dashboard.Report\definition\pages\pages.json (224 bytes)
+bluestock_mf_dashboard.Report\definition\report.json (1,854 bytes)
+bluestock_mf_dashboard.Report\definition\version.json (152 bytes)
+bluestock_mf_dashboard.Report\StaticResources\RegisteredResources\Bluestock_Professional_Finance950504119992854.json (8,761 bytes)
+bluestock_mf_dashboard.Report\StaticResources\SharedResources\BaseThemes\Fluent2-CY26SU12.json (102,429 bytes)
+bluestock_mf_dashboard.SemanticModel\.pbi\editorSettings.json (251 bytes)
+bluestock_mf_dashboard.SemanticModel\.pbi\localSettings.json (474 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\cultures\en-US.tmdl (21 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\database.tmdl (39 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\model.tmdl (1,477 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\relationships.tmdl (2,407 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\aum_by_fund_house.tmdl (2,719 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\benchmark_indices.tmdl (1,529 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\category_inflows.tmdl (1,497 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\DateTableTemplate_f5573a4b-207e-4158-b9d0-4b739da60846.tmdl (2,746 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\fund_master.tmdl (4,332 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\industry_folio_count.tmdl (3,020 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\investor_transactions.tmdl (4,360 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_070394f1-9041-4fce-a853-b2f2e6aad6cd.tmdl (2,781 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.tmdl (2,775 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_241bdd1c-cb01-4589-bef9-95b989ae4deb.tmdl (2,763 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_5d692da0-bdde-4c7c-9e41-29c605e07e71.tmdl (2,775 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_67b203d8-9a29-488b-8c11-fdd53deeb770.tmdl (2,775 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_8361cdf0-1e19-4a78-a54d-1a658ef0789c.tmdl (2,797 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_95b5867e-5ac1-4289-8f76-774918bd1cc5.tmdl (2,783 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_c56827df-90d8-4bf8-a813-966219e6fa93.tmdl (2,777 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\LocalDateTable_fefcbfe7-6036-4167-8eaa-f935feeaa290.tmdl (2,807 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\monthly_sip_inflows.tmdl (2,936 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\nav_history.tmdl (1,774 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\portfolio_holdings.tmdl (2,808 bytes)
+bluestock_mf_dashboard.SemanticModel\definition\tables\scheme_performance.tmdl (6,704 bytes)
+bluestock_mf_dashboard.SemanticModel\diagramLayout.json (3,785 bytes)
+
+2. JSON / MODEL FILE DETAILS
+-------------------------------------------------------
+
+FILE: bluestock_mf_dashboard.Report\.pbi\localSettings.json
+Top-level keys: version, securityBindingsSignature
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\page.json
+Top-level keys: $schema, name, displayName, displayOption, height, width
+  $.name: edf3c9d21c2e3c55caa8
+  $.displayName: Industry Overview
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\57930902e70be4c57335\visual.json
+Top-level keys: $schema, name, position, visual, filterConfig
+  $.name: 57930902e70be4c57335
+  $.visual.visualType: clusteredBarChart
+  $.visual.query.queryState.Category.projections[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.visual.query.queryState.Y.projections[0].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+  $.visual.query.sortDefinition.sort[0].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].name: 13a4c6c01a1d5e2c371a
+  $.filterConfig.filters[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].type: Categorical
+  $.filterConfig.filters[1].name: e295478a0384a501c105
+  $.filterConfig.filters[1].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[1].type: Advanced
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\69b8c6d9a070068b1eba\visual.json
+Top-level keys: $schema, name, position, visual
+  $.name: 69b8c6d9a070068b1eba
+  $.visual.visualType: textbox
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\76cc4340ca6504860976\visual.json
+Top-level keys: $schema, name, position, visual, filterConfig
+  $.name: 76cc4340ca6504860976
+  $.visual.visualType: slicer
+  $.visual.query.queryState.Values.projections[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].name: 7102446720084e178060
+  $.filterConfig.filters[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].type: Categorical
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\92f86c312026c8dc8a58\visual.json
+Top-level keys: $schema, name, position, visual
+  $.name: 92f86c312026c8dc8a58
+  $.visual.visualType: cardVisual
+  $.visual.query.queryState.Data.projections[0].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\ad5bea2b9ee0cb005958\visual.json
+Top-level keys: $schema, name, position, visual
+  $.name: ad5bea2b9ee0cb005958
+  $.visual.visualType: cardVisual
+  $.visual.query.queryState.Data.projections[0].field.Measure.Expression.SourceRef.Entity: monthly_sip_inflows
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\b97f11fa84792d70750e\visual.json
+Top-level keys: $schema, name, position, visual, filterConfig
+  $.name: b97f11fa84792d70750e
+  $.visual.visualType: cardVisual
+  $.visual.query.queryState.Data.projections[0].field.Measure.Expression.SourceRef.Entity: industry_folio_count
+  $.filterConfig.filters[0].name: 925263b026021bd00009
+  $.filterConfig.filters[0].field.Measure.Expression.SourceRef.Entity: industry_folio_count
+  $.filterConfig.filters[0].type: Advanced
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\c00122be7e4ad6893030\visual.json
+Top-level keys: $schema, name, position, visual, filterConfig
+  $.name: c00122be7e4ad6893030
+  $.visual.visualType: lineChart
+  $.visual.query.queryState.Category.projections[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.visual.query.queryState.Y.projections[0].field.Aggregation.Expression.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.visual.query.sortDefinition.sort[0].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].name: d026ab15206148207eb9
+  $.filterConfig.filters[0].field.Aggregation.Expression.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].type: Advanced
+  $.filterConfig.filters[1].name: 7146fd5a69b3d36ee2aa
+  $.filterConfig.filters[1].field.Column.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[1].type: Categorical
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\edf3c9d21c2e3c55caa8\visuals\fa3b3e850db1d16ce02e\visual.json
+Top-level keys: $schema, name, position, visual, filterConfig
+  $.name: fa3b3e850db1d16ce02e
+  $.visual.visualType: cardVisual
+  $.visual.query.queryState.Data.projections[0].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].name: 88df459962d2054abe8b
+  $.filterConfig.filters[0].field.Measure.Expression.SourceRef.Entity: aum_by_fund_house
+  $.filterConfig.filters[0].type: Advanced
+
+FILE: bluestock_mf_dashboard.Report\definition\pages\pages.json
+Top-level keys: $schema, pageOrder, activePageName
+
+FILE: bluestock_mf_dashboard.Report\definition\report.json
+Top-level keys: $schema, themeCollection, objects, resourcePackages, settings, linguisticSchemaSyncVersion
+  $.themeCollection.baseTheme.name: Fluent2-CY26SU12
+  $.themeCollection.baseTheme.type: SharedResources
+  $.themeCollection.customTheme.name: Bluestock_Professional_Finance950504119992854.json
+  $.themeCollection.customTheme.type: RegisteredResources
+  $.resourcePackages[0].name: SharedResources
+  $.resourcePackages[0].type: SharedResources
+  $.resourcePackages[0].items[0].name: Fluent2-CY26SU12
+  $.resourcePackages[0].items[0].type: BaseTheme
+  $.resourcePackages[1].name: RegisteredResources
+  $.resourcePackages[1].type: RegisteredResources
+  $.resourcePackages[1].items[0].name: Bluestock_Professional_Finance950504119992854.json
+  $.resourcePackages[1].items[0].type: CustomTheme
+
+FILE: bluestock_mf_dashboard.Report\definition\version.json
+Top-level keys: $schema, version
+
+FILE: bluestock_mf_dashboard.Report\StaticResources\RegisteredResources\Bluestock_Professional_Finance950504119992854.json
+Top-level keys: name, dataColors, background, foreground, tableAccent, good, neutral, bad, visualStyles
+  $.name: Bluestock Professional Finance
+
+FILE: bluestock_mf_dashboard.Report\StaticResources\SharedResources\BaseThemes\Fluent2-CY26SU12.json
+Top-level keys: name, dataColors, foreground, foregroundNeutralSecondary, foregroundNeutralTertiary, foregroundNeutralLight, background, backgroundLight, backgroundNeutral, backgroundDark, tableAccent, shapeStroke, disabledText, good, neutral, bad, maximum, center, minimum, null, hyperlink, visitedHyperlink, textClasses, visualStyles
+  $.name: Fluent2-CY26SU12
+  $.visualStyles.tableEx.*.stylePreset[0].name: None
+  $.visualStyles.pivotTable.*.stylePreset[0].name: None
+  $.visualStyles.cardVisual.*.overflow[0].type: 1
+
+FILE: bluestock_mf_dashboard.SemanticModel\.pbi\editorSettings.json
+Top-level keys: version, autodetectRelationships, parallelQueryLoading, typeDetectionEnabled, relationshipImportEnabled, runBackgroundAnalysis, shouldNotifyUserOfNameConflictResolution
+
+FILE: bluestock_mf_dashboard.SemanticModel\.pbi\localSettings.json
+Top-level keys: version, userConsent, securityBindingsSignature
+
+FILE: bluestock_mf_dashboard.SemanticModel\diagramLayout.json
+Top-level keys: version, diagrams, selectedDiagram, defaultDiagram
+  $.diagrams[0].name: All tables
+
+3. INSPECTION COMPLETE
+Original project files were not modified.

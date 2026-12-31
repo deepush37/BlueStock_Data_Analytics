@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fb029ac387de4e97b5ba",
+  "position": {
+    "x": 330,
+    "y": 120,
+    "z": 3000,
+    "width": 1000,
+    "height": 440,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "return_3yr_pct"
+                }
+              },
+              "queryRef": "scheme_performance.return_3yr_pct",
+              "nativeQueryRef": "return_3yr_pct"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "std_dev_ann_pct"
+                }
+              },
+              "queryRef": "scheme_performance.std_dev_ann_pct",
+              "nativeQueryRef": "std_dev_ann_pct"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "aum_crore"
+                }
+              },
+              "queryRef": "scheme_performance.aum_crore",
+              "nativeQueryRef": "aum_crore"
+            }
+          ]
+        },
+        "Legend": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "scheme_performance.category",
+              "nativeQueryRef": "category"
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scheme_performance"
+                    }
+                  },
+                  "Property": "scheme_name"
+                }
+              },
+              "queryRef": "scheme_performance.scheme_name",
+              "nativeQueryRef": "scheme_name"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

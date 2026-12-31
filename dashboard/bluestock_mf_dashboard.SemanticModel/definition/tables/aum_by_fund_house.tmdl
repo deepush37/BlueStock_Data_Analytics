@@ -1,0 +1,98 @@
+table aum_by_fund_house
+	lineageTag: 859accc4-fac9-4162-bcec-5d8ba8dcafe7
+
+	measure 'Total AUM (Lakh Cr)' = ```
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('aum_by_fund_house'[date]),
+			        ALL('aum_by_fund_house')
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('aum_by_fund_house'[aum_lakh_crore]),
+			        'aum_by_fund_house'[date] = LatestDate
+			    )
+			
+			```
+		lineageTag: b81f61bd-1081-438d-ac99-62e680a768e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Schemes' = ```
+			
+			SUMX(
+			    VALUES('aum_by_fund_house'[fund_house]),
+			    CALCULATE(
+			        MAX('aum_by_fund_house'[num_schemes])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1967dba5-fd50-40e0-849f-d8fe8448ba0f
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c908c415-939f-4fa3-9ce6-1e54d2e819b2
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 4489450d-87ee-4c0c-a253-d036ff4de787
+			defaultHierarchy: LocalDateTable_13957411-ebdb-4e22-9679-267856d5b87d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_house
+		dataType: string
+		lineageTag: 73f907d3-9801-4c76-8de5-36595f87ba70
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column aum_lakh_crore
+		dataType: double
+		lineageTag: b2d3f09b-334c-45d5-b5e8-e97a2d63c75a
+		summarizeBy: sum
+		sourceColumn: aum_lakh_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aum_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d1f560-4941-4770-9d0c-5b7ae614b4e4
+		summarizeBy: sum
+		sourceColumn: aum_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_schemes
+		dataType: int64
+		formatString: 0
+		lineageTag: 621dfd1d-8ecb-4356-87b7-ca4178f0078e
+		summarizeBy: sum
+		sourceColumn: num_schemes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition aum_by_fund_house = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\BlueStock_Data_Analytics\data\processed\aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4ffbc28d13864f8fb36d",
+  "position": {
+    "x": 330,
+    "y": 120,
+    "z": 1000,
+    "height": 400,
+    "width": 750,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_sip_inflows"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "monthly_sip_inflows.month",
+              "nativeQueryRef": "month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "monthly_sip_inflows"
+                        }
+                      },
+                      "Property": "sip_inflow_crore"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(monthly_sip_inflows.sip_inflow_crore)",
+              "nativeQueryRef": "Sum of sip_inflow_crore"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

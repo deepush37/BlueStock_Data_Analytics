@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "bluestock_mf_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "95999ed3-d8ea-4e11-ab9e-c0de59c3c734"
+  }
+}

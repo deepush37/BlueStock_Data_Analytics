@@ -1,0 +1,66 @@
+{
+  "page": "Fund Performance",
+  "page_id": "6537e5898e8d4765bb30",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "visuals": [
+    {
+      "name": "Fund Risk vs Return",
+      "type": "scatterChart",
+      "table": "scheme_performance",
+      "fields": {
+        "x": "return_3yr_pct",
+        "y": "std_dev_ann_pct",
+        "size": "aum_crore",
+        "legend": "category",
+        "details": "scheme_name"
+      }
+    },
+    {
+      "name": "Fund Performance Scorecard",
+      "type": "table",
+      "table": "scheme_performance",
+      "fields": [
+        "scheme_name",
+        "fund_house",
+        "category",
+        "return_1yr_pct",
+        "return_3yr_pct",
+        "return_5yr_pct",
+        "sharpe_ratio",
+        "std_dev_ann_pct",
+        "aum_crore"
+      ]
+    },
+    {
+      "name": "NAV Trend",
+      "type": "lineChart",
+      "table": "nav_history",
+      "fields": {
+        "x": "date",
+        "y": "nav",
+        "legend": "scheme_name"
+      }
+    },
+    {
+      "name": "Fund House Filter",
+      "type": "slicer",
+      "table": "fund_master",
+      "field": "fund_house"
+    },
+    {
+      "name": "Category Filter",
+      "type": "slicer",
+      "table": "fund_master",
+      "field": "category"
+    },
+    {
+      "name": "Plan Filter",
+      "type": "slicer",
+      "table": "fund_master",
+      "field": "plan"
+    }
+  ]
+}

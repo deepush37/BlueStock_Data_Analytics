@@ -1,2 +1,31 @@
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+reports/logs/
+*.log
+
+# Local backups
+submission_backup/
+SUBMISSION_BACKUP_*/
+
+# Sensitive/raw investor-level data - review before publishing
+data/raw/
+data/db/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Power BI temporary files
+**/.pbi/
+**/Backup_*/
+**/Report_Backup_*/
